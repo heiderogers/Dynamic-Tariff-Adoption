@@ -133,16 +133,22 @@ print(f"     Wind:  {wind_hourly.std()/wind_hourly.mean()*100:.0f}%")
 # ============================================================
 fig, axes = plt.subplots(1, 3, figsize=(15, 5), sharey=True)
 
+gen_cols = ['biomass', 'hydro', 'wind_offshore', 'wind_onshore', 'solar',
+            'other_renewables', 'nuclear', 'lignite', 'hard_coal', 'gas',
+            'pumped_hydro', 'other_conventional']
+ren_cols = ['biomass', 'hydro', 'wind_offshore', 'wind_onshore', 'solar', 'other_renewables']
+
 for i, year in enumerate([2023, 2024, 2025]):
-    subset = master.loc[master['year'] == year, 'price_eur_mwh']
+    yr = master.loc[master['year'] == year]
+    subset = yr['price_eur_mwh']
+    ren_share = yr[ren_cols].sum().sum() / yr[gen_cols].sum().sum() * 100
     axes[i].hist(subset, bins=100, color='steelblue', edgecolor='none')
     axes[i].axvline(x=0, color='red', linestyle='--', linewidth=0.8)
     axes[i].set_title(f'{year}')
     axes[i].set_xlabel('€/MWh')
     neg = (subset < 0).sum()
-    mean = subset.mean()
     axes[i].text(0.95, 0.95,
-                 f'Mean: {mean:.0f}\nSD: {subset.std():.0f}\nNeg hrs: {neg}\nRenewables: {master.loc[master["year"] == year, "renewable_share"].mean():.0f}%\nSolar: {master.loc[master["year"] == year, "solar"].sum() / 1e6:.1f} TWh\nWind: {(master.loc[master["year"] == year, "wind_onshore"] + master.loc[master["year"] == year, "wind_offshore"]).sum() / 1e6:.1f} TWh',
+                 f'Mean: {subset.mean():.0f}\nSD: {subset.std():.0f}\nNeg hrs: {neg}\nRenewables: {ren_share:.0f}%\nSolar: {yr["solar"].sum() / 1e6:.1f} TWh\nWind: {(yr["wind_onshore"] + yr["wind_offshore"]).sum() / 1e6:.1f} TWh',
                  transform=axes[i].transAxes, ha='right', va='top', fontsize=9)
 
 axes[0].set_ylabel('Hours')

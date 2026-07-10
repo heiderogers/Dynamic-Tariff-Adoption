@@ -1,21 +1,21 @@
 """
 Breakeven — Pipeline 3a
-Computes C* (break-even switching costs) per archetype × tariff × scenario × year
+Computes S* (break-even switching costs) per archetype × tariff × scenario × year
 and saves to data_simulation/breakeven.csv
 
-C* definition:
-  C* = T1_passive_bill - dynamic_scenario_bill
-  Positive C*: switching to the dynamic tariff saves money relative to the flat
-    tariff baseline; the household has headroom to cover switching costs up to C*
+S* definition:
+  S* = T1_passive_bill - dynamic_scenario_bill
+  Positive S*: switching to the dynamic tariff saves money relative to the flat
+    tariff baseline; the household has headroom to cover switching costs up to S*
     and still break even
-  Negative C*: switching costs more than staying on the flat tariff; switching is
+  Negative S*: switching costs more than staying on the flat tariff; switching is
     irrational regardless of switching cost level
 
 Baseline:
-  T1 passive (flat tariff, no load shifting) is the counterfactual for all C*
+  T1 passive (flat tariff, no load shifting) is the counterfactual for all S*
   calculations — it represents what the household pays today doing nothing.
   T1 automated = T1 passive by construction (flat price provides no shifting
-  incentive), so C* for T1 automated = 0 in all cases.
+  incentive), so S* for T1 automated = 0 in all cases.
 
 Risk metrics:
   Computed both per year (2023, 2024, 2025) and pooled across all three years.
@@ -66,37 +66,37 @@ print(f"\nBaseline bills (T1 passive):")
 print(baseline)
 
 # ============================================================
-# COMPUTE C*
+# COMPUTE S*
 # ============================================================
-# C* = baseline (T1 passive) - dynamic scenario bill
+# S* = baseline (T1 passive) - dynamic scenario bill
 # T1 automated = T1 passive by construction (flat price, no shifting incentive)
-# so C* for T1 automated = 0 in all cases — expected and correct
+# so S* for T1 automated = 0 in all cases — expected and correct
 
 annual = annual.merge(baseline, on=['archetype', 'year'])
-annual['c_star'] = annual['baseline_bill_eur'] - annual['annual_bill_eur']
+annual['s_star'] = annual['baseline_bill_eur'] - annual['annual_bill_eur']
 
-# Verify T1 automated C* = 0
+# Verify T1 automated S* = 0
 t1_auto_check = annual[(annual['tariff'] == 'T1') & (annual['scenario'] == 'automated')]
-assert (t1_auto_check['c_star'].abs() < 0.01).all(), "T1 automated C* should be 0"
-print("\nT1 automated C* = 0 check: PASS")
+assert (t1_auto_check['s_star'].abs() < 0.01).all(), "T1 automated S* should be 0"
+print("\nT1 automated S* = 0 check: PASS")
 
-print("\n=== C* BREAK-EVEN SWITCHING COSTS (€/yr) ===")
+print("\n=== S* BREAK-EVEN SWITCHING COSTS (€/yr) ===")
 print("Positive = switching saves money | Negative = switching costs more than flat")
-print(annual[['archetype', 'tariff', 'scenario', 'year', 'c_star']].to_string())
+print(annual[['archetype', 'tariff', 'scenario', 'year', 's_star']].to_string())
 
 # ============================================================
-# 3-YEAR AVERAGE C*
+# 3-YEAR AVERAGE S*
 # ============================================================
 # Reference number — not primary result given structural differences across years
 # (2023 high-price, 2024 low-price, 2025 moderate)
 
-c_star_avg = (annual.groupby(['archetype', 'tariff', 'scenario'])['c_star']
+s_star_avg = (annual.groupby(['archetype', 'tariff', 'scenario'])['s_star']
                     .mean()
                     .reset_index()
-                    .rename(columns={'c_star': 'c_star_avg'}))
+                    .rename(columns={'s_star': 's_star_avg'}))
 
-print("\n=== C* 3-YEAR AVERAGE (€/yr) — reference only ===")
-print(c_star_avg.to_string())
+print("\n=== S* 3-YEAR AVERAGE (€/yr) — reference only ===")
+print(s_star_avg.to_string())
 
 # ============================================================
 # RISK METRICS — PER YEAR AND POOLED
@@ -144,7 +144,7 @@ print(risk_pooled.to_string())
 # SAVE BREAKEVEN.CSV
 # ============================================================
 breakeven = annual.merge(
-    c_star_avg, on=['archetype', 'tariff', 'scenario']
+    s_star_avg, on=['archetype', 'tariff', 'scenario']
 )
 
 # Merge per-year risk metrics
@@ -160,7 +160,7 @@ breakeven = breakeven.merge(
 
 breakeven = breakeven[[
     'archetype', 'tariff', 'scenario', 'year',
-    'annual_bill_eur', 'baseline_bill_eur', 'c_star', 'c_star_avg',
+    'annual_bill_eur', 'baseline_bill_eur', 's_star', 's_star_avg',
     'worst_month_eur_2023', 'worst_month_eur_2024', 'worst_month_eur_2025',
     'loss_month_prob_2023', 'loss_month_prob_2024', 'loss_month_prob_2025',
     'worst_month_eur_pooled', 'loss_month_prob_pooled'
@@ -224,8 +224,8 @@ for arch in ARCH_ORDER:
 bills_table = pd.DataFrame(rows)
 print(bills_table.to_string(index=False))
 
-# --- TABLE 2: C* 2025 ---
-print("\n--- TABLE 2: Break-Even Switching Costs C*, 2025 (€/yr) ---")
+# --- TABLE 2: S* 2025 ---
+print("\n--- TABLE 2: Break-Even Switching Costs S*, 2025 (€/yr) ---")
 cstar_2025 = annual[annual['year'] == 2025].copy()
 
 rows = []
@@ -235,14 +235,14 @@ for arch in ARCH_ORDER:
         for scenario in SCENARIOS:
             val = cstar_2025[(cstar_2025['archetype']==arch) & (cstar_2025['tariff']==tariff) & (cstar_2025['scenario']==scenario)]
             col = f"{tariff.replace('_TIB','')} {scenario[:4]}"
-            row[col] = int(round(val['c_star'].values[0])) if len(val) else 'n/a'
+            row[col] = int(round(val['s_star'].values[0])) if len(val) else 'n/a'
     rows.append(row)
 
 cstar_table = pd.DataFrame(rows)
 print(cstar_table.to_string(index=False))
 
-# --- TABLE 3: C* T2 Automated by Year ---
-print("\n--- TABLE 3: C* T2 Automated by Year (€/yr) ---")
+# --- TABLE 3: S* T2 Automated by Year ---
+print("\n--- TABLE 3: S* T2 Automated by Year (€/yr) ---")
 t2_auto = annual[(annual['tariff']=='T2') & (annual['scenario']=='automated')].copy()
 
 rows = []
@@ -250,7 +250,7 @@ for arch in ARCH_ORDER:
     row = {'Archetype': arch}
     for year in [2023, 2024, 2025]:
         val = t2_auto[(t2_auto['archetype']==arch) & (t2_auto['year']==year)]
-        row[str(year)] = int(round(val['c_star'].values[0])) if len(val) else 'n/a'
+        row[str(year)] = int(round(val['s_star'].values[0])) if len(val) else 'n/a'
     rows.append(row)
 
 t2_table = pd.DataFrame(rows)
