@@ -68,9 +68,9 @@ print(f"  2025: {M_T[0]/1e6:.2f}M -> 2035: {M_T[-1]/1e6:.2f}M")
 # BASS PARAMETERS — 3 p x 3 q = 9 scenarios
 # ============================================================
 P_SCENARIOS = {
-    'low':     {'p': 0.003, 'label': 'Low awareness (p=0.003)'},
-    'central': {'p': 0.010, 'label': 'Central awareness (p=0.010)'},
-    'high':    {'p': 0.025, 'label': 'High awareness (p=0.025)'},
+    'low':     {'p': 0.003, 'label': 'Low innovation (p=0.003)'},
+    'central': {'p': 0.010, 'label': 'Central innovation (p=0.010)'},
+    'high':    {'p': 0.025, 'label': 'High innovation (p=0.025)'},
 }
 
 Q_SCENARIOS = {
