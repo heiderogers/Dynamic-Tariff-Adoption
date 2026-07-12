@@ -335,4 +335,11 @@ plt.savefig('data_simulation/plot_wedge_3panels.png', dpi=150, bbox_inches='tigh
 plt.show()
 print("Saved: data_simulation/plot_wedge_3panels.png")
 
+print("\n=== ANNUAL TRAJECTORY: central q (0.30), high p (0.025) ===")
+subset = df[(df['p_scenario'] == 'high') & (df['q_scenario'] == 'central')]
+print(f"{'Year':<8}{'Constrained':>14}{'I(t)':>14}{'Hits ceiling?':>16}")
+for _, row in subset.iterrows():
+    hits = "YES" if abs(row['adoption_constrained'] - row['I_t']) < 10000 else ""
+    print(f"{int(row['year']):<8}{row['adoption_constrained']/1e6:>13.2f}M{row['I_t']/1e6:>13.2f}M{hits:>16}")
+
 print("\nDone.")

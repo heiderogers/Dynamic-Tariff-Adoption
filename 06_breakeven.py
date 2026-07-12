@@ -274,4 +274,21 @@ for arch in ARCH_ORDER:
 risk_table = pd.DataFrame(rows)
 print(risk_table.to_string(index=False))
 
+print("\n--- T3 SENSITIVITY: S* by Provider, Automated, 2025 ---")
+print("Providers: T3_TIB (Tibber), T3_OCT (Octopus), T3_AWA (aWATTar)")
+
+rows = []
+for arch in ARCH_ORDER:
+    row = {'Archetype': arch}
+    for tariff in ['T3_TIB', 'T3_OCT', 'T3_AWA']:
+        val = cstar_2025[(cstar_2025['archetype']==arch) &
+                         (cstar_2025['tariff']==tariff) &
+                         (cstar_2025['scenario']=='automated')]
+        col = tariff
+        row[col] = int(round(val['s_star'].values[0])) if len(val) else 'n/a'
+    rows.append(row)
+
+sens_table = pd.DataFrame(rows)
+print(sens_table.to_string(index=False))
+
 print("\nDone.")

@@ -131,12 +131,15 @@ print(f"     Wind:  {wind_hourly.std()/wind_hourly.mean()*100:.0f}%")
 # ============================================================
 # CHART 1 — PRICE DISTRIBUTION BY YEAR
 # ============================================================
-fig, axes = plt.subplots(1, 3, figsize=(15, 5), sharey=True)
+fig, axes = plt.subplots(1, 3, figsize=(15, 5), sharey=True, sharex=True)
 
 gen_cols = ['biomass', 'hydro', 'wind_offshore', 'wind_onshore', 'solar',
             'other_renewables', 'nuclear', 'lignite', 'hard_coal', 'gas',
             'pumped_hydro', 'other_conventional']
 ren_cols = ['biomass', 'hydro', 'wind_offshore', 'wind_onshore', 'solar', 'other_renewables']
+
+for ax in axes:
+    ax.set_xlim(-200, 400)
 
 for i, year in enumerate([2023, 2024, 2025]):
     yr = master.loc[master['year'] == year]
@@ -506,6 +509,11 @@ monthly_wind.plot(ax=axes[1, 1], marker='o')
 axes[1, 1].set_title('Average Wind Generation by Month')
 axes[1, 1].set_ylabel('MWh')
 axes[1, 1].set_xticks(range(1, 13))
+
+panel_labels = ['(a)', '(b)', '(c)', '(d)']
+for ax, label in zip(axes.flat, panel_labels):
+    ax.text(0.02, 0.97, label, transform=ax.transAxes,
+            fontsize=11, fontweight='bold', va='top')
 
 fig.suptitle('Monthly Patterns: Price, Negative Hours, Solar and Wind (2023-2025)', fontsize=14)
 plt.tight_layout()
