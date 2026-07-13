@@ -14,7 +14,7 @@ Model specification:
     not fully mediated through residual load
 
 Outputs:
-  data_outputs/table1_price_regression.csv — Table 1 for dissertation
+  data_outputs/table4_price_regression.csv — Table 4 for dissertation
 
 Inputs:
   data_clean/master_hourly.csv
@@ -80,7 +80,7 @@ for year in [2025, 2024, 2023]:
     price_stats[year] = {'mean': subset.mean(), 'sd': subset.std()}
 
 # ============================================================
-# PRINT TABLE 1
+# PRINT TABLE 4
 # ============================================================
 print(f"\n{'':30} {'(1) 2025':>12} {'(2) 2024':>12} {'(3) 2023':>12}")
 print("─" * 70)
@@ -143,9 +143,9 @@ print(f"  + Month FEs:               {m_month.rsquared:.3f}")
 print(f"  + Both FEs (full model):   {m_full.rsquared:.3f}")
 
 # ============================================================
-# EXPORT TABLE 1
+# EXPORT TABLE 4
 # ============================================================
-table1 = pd.DataFrame({
+table4 = pd.DataFrame({
     '': ['Residual load (GW)', '', 'Hour FEs', 'Month FEs', 'N',
          'Adj. R²', 'Mean price (€/MWh)', 'SD price (€/MWh)'],
     '(1) 2025': [
@@ -180,6 +180,6 @@ table1 = pd.DataFrame({
     ]
 })
 
-table1.to_csv('data_outputs/table1_price_regression.csv', index=False)
-print("\nSaved: data_outputs/table1_price_regression.csv")
+table4.to_csv('data_outputs/table4_price_regression.csv', index=False)
+print("\nSaved: data_outputs/table4_price_regression.csv")
 print("\nDone.")

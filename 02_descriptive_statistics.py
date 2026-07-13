@@ -3,9 +3,9 @@ Exploratory Analysis — Pipeline 1b
 Produces descriptive statistics and charts
 
 Outputs:
-  data_outputs/chart_01_price_distribution.png
+  data_outputs/chart_01_price_distribution.png (Figure 4 in thesis)
     — Day-ahead price distribution by year (histogram, 3 panels)
-  data_outputs/chart_02_daily_price_profile.png
+  data_outputs/chart_02_daily_price_profile.png (Figure 6 in thesis)
     — Average hourly price profile by year
   data_outputs/chart_03_negative_hours_by_month.png
     — Negative price hours by month and year
@@ -19,9 +19,9 @@ Outputs:
     — Monthly averages: price, wind, solar, temperature
   data_outputs/chart_08a_H25_load_profile.png
     — BDEW H25 standard load profile by day type and season
-  data_outputs/chart_08b_H25_dynamisierung.png
+  data_outputs/chart_08b_H25_dynamisierung.png (Figure 2 in thesis)
     — BDEW H25 load profile with Dynamisierung applied, representative days by season
-  data_outputs/chart_09_monthly_patterns.png
+  data_outputs/chart_09_monthly_patterns.png (Figure 5 in thesis)
     — Monthly patterns: price, negative hours, solar, wind (2 x 2 panel)
 
 Inputs:
@@ -129,7 +129,7 @@ print(f"     Solar: {solar_hourly.std()/solar_hourly.mean()*100:.0f}%")
 print(f"     Wind:  {wind_hourly.std()/wind_hourly.mean()*100:.0f}%")
 
 # ============================================================
-# CHART 1 — PRICE DISTRIBUTION BY YEAR
+# CHART 1 — PRICE DISTRIBUTION BY YEAR (Figure 4 in thesis)
 # ============================================================
 fig, axes = plt.subplots(1, 3, figsize=(15, 5), sharey=True, sharex=True)
 
@@ -172,7 +172,7 @@ for year in [2023, 2024, 2025]:
           f"min=€{subset.min():.1f}, max=€{subset.max():.1f}")
 
 # ============================================================
-# CHART 2 — AVERAGE DAILY PRICE PROFILE
+# CHART 2 — AVERAGE DAILY PRICE PROFILE (Figure 6 in thesis)
 # ============================================================
 fig, ax = plt.subplots(figsize=(10, 5))
 
@@ -398,7 +398,7 @@ for day_type in ['WT', 'SA', 'FT']:
     print(f"  {day_type}: peak hour={peak_hour}:00, peak load={peak_val:.1f} kWh")
 
 # ============================================================
-# CHART 8b — H25 load profile with Dynamisierung applied
+# CHART 8b — H25 load profile with Dynamisierung applied (Figure 2 in thesis)
 # 1x3 panel: Weekday (Wednesday), Saturday, Sunday/Holiday
 # Representative mid-month days in Jan, Apr, Jul, Oct 2025
 # Dynamisierung polynomial applied per BDEW H25 documentation (March 2025)
@@ -482,7 +482,7 @@ for day_type, label in [('WT', 'Weekday'), ('SA', 'Saturday'), ('FT', 'Sunday')]
     print(f"  {label}: peak hour={peak_hour}:00, peak load={peak_val:.1f} kWh (Dynamisierung-adjusted)")
 
 # ============================================================
-# CHART 9 — MONTHLY PATTERNS: PRICE, NEGATIVE HOURS, SOLAR, WIND
+# CHART 9 — MONTHLY PATTERNS: PRICE, NEGATIVE HOURS, SOLAR, WIND (Figure 5 in thesis)
 # ============================================================
 fig, axes = plt.subplots(2, 2, figsize=(14, 10))
 

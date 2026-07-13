@@ -203,8 +203,8 @@ TARIFF_ORDER = ['T1', 'T2', 'T3_TIB', 'T4']
 ARCH_ORDER = ['A', 'B', 'C', 'D']
 SCENARIOS = ['passive', 'automated']
 
-# --- TABLE 1: Bills Matrix 2025 ---
-print("\n--- TABLE 1: Annual Bills by Archetype and Tariff, 2025 (€/yr) ---")
+# --- TABLE 5: Bills Matrix 2025 ---
+print("\n--- TABLE 5: Annual Bills by Archetype and Tariff, 2025 (€/yr) ---")
 bills_2025 = annual[annual['year'] == 2025].copy()
 bills_2025['bill'] = bills_2025['annual_bill_eur'].round(0).astype(int)
 
@@ -224,8 +224,8 @@ for arch in ARCH_ORDER:
 bills_table = pd.DataFrame(rows)
 print(bills_table.to_string(index=False))
 
-# --- TABLE 2: S* 2025 ---
-print("\n--- TABLE 2: Break-Even Switching Costs S*, 2025 (€/yr) ---")
+# --- TABLE 6: S* 2025 ---
+print("\n--- TABLE 6: Break-Even Switching Costs S*, 2025 (€/yr) ---")
 cstar_2025 = annual[annual['year'] == 2025].copy()
 
 rows = []
@@ -241,8 +241,8 @@ for arch in ARCH_ORDER:
 cstar_table = pd.DataFrame(rows)
 print(cstar_table.to_string(index=False))
 
-# --- TABLE 3: S* T2 Automated by Year ---
-print("\n--- TABLE 3: S* T2 Automated by Year (€/yr) ---")
+# --- TABLE 7: S* T2 Automated by Year ---
+print("\n--- TABLE 7: S* T2 Automated by Year (€/yr) ---")
 t2_auto = annual[(annual['tariff']=='T2') & (annual['scenario']=='automated')].copy()
 
 rows = []
@@ -256,8 +256,8 @@ for arch in ARCH_ORDER:
 t2_table = pd.DataFrame(rows)
 print(t2_table.to_string(index=False))
 
-# --- TABLE 4: Risk Metrics T2 Automated 2025 ---
-print("\n--- TABLE 4: Risk Metrics T2 Automated, 2025 ---")
+# --- TABLE 8: Risk Metrics T2 Automated 2025 ---
+print("\n--- TABLE 8: Risk Metrics T2 Automated, 2025 ---")
 risk_2025 = risk_peryear[2025]
 t2_risk = risk_2025[(risk_2025['tariff']=='T2') & (risk_2025['scenario']=='automated')].copy()
 
@@ -274,7 +274,28 @@ for arch in ARCH_ORDER:
 risk_table = pd.DataFrame(rows)
 print(risk_table.to_string(index=False))
 
-print("\n--- T3 SENSITIVITY: S* by Provider, Automated, 2025 ---")
+# --- TABLE A2: S* Automated by Year, T2/T3/T4 ---
+print("\n--- TABLE A2: S* Automated by Year, T2/T3/T4 (€/yr) ---")
+auto_all = annual[annual['scenario'] == 'automated'].copy()
+
+rows = []
+for arch in ARCH_ORDER:
+    row = {'Archetype': arch}
+    for tariff in ['T2', 'T3_TIB', 'T4']:
+        for year in [2023, 2024, 2025]:
+            val = auto_all[(auto_all['archetype'] == arch) &
+                           (auto_all['tariff'] == tariff) &
+                           (auto_all['year'] == year)]
+            col = f"{tariff.replace('_TIB','')} {year}"
+            row[col] = int(round(val['s_star'].values[0])) if len(val) else 'n/a'
+    rows.append(row)
+
+appendix_table = pd.DataFrame(rows)
+print(appendix_table.to_string(index=False))
+
+# --- Table A3: T3 sensitivity S* by provider ---
+
+print("\n--- Table A3: S* by Provider, Automated, 2025 ---")
 print("Providers: T3_TIB (Tibber), T3_OCT (Octopus), T3_AWA (aWATTar)")
 
 rows = []

@@ -175,9 +175,9 @@ for i, year in enumerate(YEARS):
     print(f"{year:<8}{I_T[i]/1e6:>11.2f}M")
 
 # ============================================================
-# PRINT: SUMMARY TABLE
+# PRINT: SUMMARY TABLE 9
 # ============================================================
-print("\n=== ADOPTION SUMMARY — 9 combinations (ordered by q scenario) ===")
+print("\n=== ADOPTION SUMMARY Table 9 — 9 combinations (ordered by q scenario) ===")
 print(f"\n{'q scenario':<12}{'p scenario':<12}{'2030':>14}{'2032':>14}{'2035':>14}")
 print("-" * 68)
 for q_label in Q_SCENARIOS.keys():
@@ -237,7 +237,7 @@ for q_label in ['central', 'high']:
     print()
 
 # ============================================================
-# FIGURE 1 — 3 panels, one per q scenario
+# FIGURE 7 — 3 panels, one per q scenario
 # Each panel: 3 adoption lines (low/central/high p) + M(t) and I(t)
 # ============================================================
 colors_p = {
@@ -287,7 +287,7 @@ plt.show()
 print("\nSaved: data_simulation/plot_adoption_3panels.png")
 
 # ============================================================
-# FIGURE 2 — Infrastructure wedge
+# FIGURE 8 — Infrastructure wedge
 # 3 panels, one per q scenario
 # ============================================================
 fig, axes = plt.subplots(1, 3, figsize=(18, 6), sharey=True)
@@ -334,6 +334,10 @@ plt.tight_layout()
 plt.savefig('data_simulation/plot_wedge_3panels.png', dpi=150, bbox_inches='tight')
 plt.show()
 print("Saved: data_simulation/plot_wedge_3panels.png")
+
+# ============================================================
+# Trajectory Check
+# ============================================================
 
 print("\n=== ANNUAL TRAJECTORY: central q (0.30), high p (0.025) ===")
 subset = df[(df['p_scenario'] == 'high') & (df['q_scenario'] == 'central')]
