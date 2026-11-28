@@ -258,7 +258,7 @@ for k, (q_label, q) in enumerate(Q_SCENARIOS.items()):
         s = get('central', 'central', q_label, p_label)
         ax.plot(s['year'], s['adoption'] / 1e6, color=colors[p_label], linewidth=2, label=labels[p_label])
         ax.plot(s['year'], s['adoption_unconstrained'] / 1e6, color=colors[p_label],
-                linewidth=1, linestyle='--', alpha=0.5)
+                linewidth=1.2, linestyle=':', alpha=0.7)
         ax.fill_between(s['year'], s['adoption'] / 1e6, s['adoption_unconstrained'] / 1e6,
                         color=colors[p_label], alpha=0.10)
     ax.set_title(f"Imitation q = {q:.2f}", fontsize=11, fontweight='bold')
