@@ -1,0 +1,22 @@
+Row,A,B,C,D
+"--- T3 (Tibber), with automation ---",,,,
+Main case (against T1),143,323,323,502
+Against T1b,60,144,180,265
+Flat price adjusted for household size,143,277,286,442
+EV charged over 3 hours,143,323,313,493
+Octopus instead of Tibber,183,465,426,709
+aWATTar instead of Tibber,187,398,386,597
+2024 prices,240,557,504,820
+Combined: T1b + household size + EV 3 hours,60,99,134,194
+"--- T3 (Tibber), without shifting ---",,,,
+Main case (against T1),105,244,131,270
+Against T1b,21,65,-11,32
+Flat price adjusted for household size,105,198,95,210
+Combined: T1b + household size,21,20,-48,-28
+"--- T4, with automation ---",,,,
+Main case (against T1),,368,430,759
+Against T1b,,190,287,521
+Flat price adjusted for household size,,323,393,698
+EV charged over 3 hours,,368,424,753
+Berlin schedule as published (unscaled),,585,574,1006
+Combined: T1b + household size + EV 3 hours,,145,244,454
