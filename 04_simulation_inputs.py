@@ -125,7 +125,7 @@ GRUNDGEBUEHR_AWA = 54.96   # aWATTar: €/yr brutto (€4.58/month × 12)
 
 # Module 1 flat annual reduction — applied in 05_simulation.py for Archetypes B, C, D
 # Source: Stromnetz Berlin Preisblatt 2026, §14a Module 1
-MODULE1_REDUCTION_EUR = 123.18  # €/yr netto
+MODULE1_REDUCTION_EUR = 146.58  # €/yr brutto (123.18 netto × 1.19; Stromnetz Berlin Preisblatt 2026, p. 3)
 
 # Module 3 time-variable grid fees (netto ct/kWh)
 # Source: Stromnetz Berlin Preisblatt 2026 (valid from 01.01.2026)

@@ -33,7 +33,7 @@ Load shifting assumptions:
 
 Flat adjustments (monthly):
   Grundgebühr: T3_TIB €5.99/month, T3_OCT €10.13/month, T3_AWA €4.58/month
-  Module 1 reduction: -€10.265/month (Stromnetz Berlin 2026) — B, C, D on T1/T2/T3_*
+  Module 1 reduction: ~€12.215/month (Stromnetz Berlin 2026) — B, C, D on T1/T2/T3_*
 
 Key sources:
   Stromspiegel — washing machine ~200 kWh/yr, dishwasher ~150 kWh/yr: white good total;
@@ -79,12 +79,12 @@ print(f"Load D: {len(load_D)} rows")
 # Source: Tibber (April 2026) — Grundgebühr €5.99/month = €71.88/yr
 # Source: Octopus (June 2026) — Grundpreis €10.13/month = €121.56/yr
 # Source: aWATTar (June 2026) — Grundgebühr €4.58/month = €54.96/yr
-# Source: Stromnetz Berlin Preisblatt 2026 — Module 1 reduction -€123.18/yr
+# Source: Stromnetz Berlin Preisblatt 2026 — Module 1 reduction -€146.58/yr
 # ============================================================
 GRUNDGEBUEHR_TIB_MONTHLY = 71.88  / 12   # Tibber April 2026
 GRUNDGEBUEHR_OCT_MONTHLY = 121.56 / 12   # Octopus June 2026
 GRUNDGEBUEHR_AWA_MONTHLY = 54.96  / 12   # aWATTar June 2026
-MODULE1_MONTHLY = 123.18 / 12            # Stromnetz Berlin 2026, §14a Module 1
+MODULE1_MONTHLY = 146.58 / 12   # Stromnetz Berlin 2026, §14a Module 1, brutto (123.18 netto)
 
 
 def get_annual_adjustment(archetype, tariff):
