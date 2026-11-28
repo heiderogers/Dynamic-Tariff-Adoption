@@ -4,7 +4,7 @@ Builds hourly tariff price series (T1-T4) and archetype load profiles (A, B, C, 
 Flat annual adjustments (Grundgebühr, Module 1 reduction) are added later in 05_simulation.py.
 
 Tariffs:
-  T1      — Flat: year-specific retail price (BDEW Strompreise-Dossier, Stand 04/2026)
+  T1      — Flat: year-specific retail price (BDEW Strompreise-Dossier, Stand 10/2026)
   T2      — Dynamic theoretical: hourly EPEX + year-specific grid + taxes, no provider fee
   T3_TIB  — Dynamic retail: T2 + Tibber Aufschlag (2.15 ct/kWh netto)
   T3_OCT  — Dynamic retail: T2 + Octopus Aufschlag (0 ct/kWh netto)
@@ -41,7 +41,7 @@ Archetypes:
   D — HP + EV (10,000 kWh/yr): A + temperature-driven HP load (4,000 kWh/yr) + passive EV charging load (2,500 kWh/yr)
 
 Key sources:
-  BDEW Strompreise-Dossier (Stand 04/2026) — year-specific flat tariff and fixed component stack
+  BDEW Strompreise-Dossier (Stand 10/2026) — year-specific flat tariff and fixed component stack
   Tibber, Octopus, aWATTar (June 2026) — Aufschlag and Grundgebühr
   Stromnetz Berlin Preisblatt 2026 — §14a Module 3 time-variable grid fees
   BDEW H25 standard load profile (March 2025) — base load shape + Dynamisierung coefficients
@@ -72,7 +72,7 @@ print(f"Loaded master: {len(master)} rows")
 # ANNUAL CONSUMPTION TARGETS
 # ============================================================
 # A: 3,500 kWh/yr — BDEW Musterhaushalt, 3-person single-family house
-#    Source: BDEW Strompreisanalyse April 2026; BDEW Zahl der Woche (household size)
+#    Source: BDEW Strompreisanalyse October 2026; BDEW Zahl der Woche (household size)
 #
 # B: 7,500 kWh/yr — A + 4,000 kWh/yr HP; WPuQ median (n=30 German SFH)
 #    Source: Schlemminger et al. (2022), Scientific Data
@@ -98,13 +98,20 @@ ANNUAL_EV_KWH = ANNUAL_KWH_C - ANNUAL_KWH_A   # 2,500 kWh/yr EV component
 # ============================================================
 
 # Year-specific flat tariff and fixed cost components (ct/kWh brutto)
-# Source: BDEW Strompreise-Dossier, Stand 04/2026
-T1_CT           = {2023: 47.0, 2024: 40.2, 2025: 39.3}
-GRID_FEE_CT     = {2023:  9.3, 2024: 11.4, 2025: 10.9}
-TAXES_LEVIES_CT = {2023: 12.6, 2024: 11.7, 2025: 12.6}
+# Source: BDEW Strompreise-Dossier, Stand 10/2026
+VAT = 1.19
 
-VAT = 1.19  # 19% VAT multiplier
+# BDEW Strompreisanalyse Okt 2026, slide 42 (ct/kWh; 3,500 kWh; new customer tariffs)
+BDEW_PROCUREMENT_CT = {2023: 25.078, 2024: 16.982, 2025: 15.705}
+GRID_FEE_CT         = {2023:  9.346, 2024: 11.420, 2025: 10.935}
+T1_CT               = {2023: 47.010, 2024: 40.093, 2025: 39.279}   # gross, incl. VAT
 
+# State charges WITHOUT VAT: KWKG + Offshore + §19 StromNEV + Konzessionsabgabe + Stromsteuer
+TAXES_LEVIES_CT = {
+    2023: 0.357 + 0.591 + 0.417 + 1.665 + 2.050,
+    2024: 0.275 + 0.656 + 0.643 + 1.666 + 2.050,
+    2025: 0.277 + 0.816 + 1.558 + 1.666 + 2.050,
+}
 # Provider Aufschläge — netto (VAT applied in tariff construction below)
 # Grundgebühren — brutto annual totals; applied as flat monthly charges in 05_simulation.py
 AUFSCHLAG_TIB    = 2.15    # Tibber: ct/kWh netto; Tibber April 2026
@@ -197,6 +204,13 @@ print(f"\nT3_OCT vs T2 max diff: {diff_oct_t2:.6f} (should be 0.0)")
 rank_check = master[['t3_tib_ct_kwh', 't3_oct_ct_kwh', 't3_awa_ct_kwh']].rank(axis=0)
 rank_same = (rank_check['t3_tib_ct_kwh'] == rank_check['t3_oct_ct_kwh']).all()
 print(f"T3 hourly ranking identical across providers: {rank_same} (should be True)")
+
+# CHECK (revision plan step 1): flat price rebuilt from BDEW's components must match T1
+
+for y in [2023, 2024, 2025]:
+    rebuilt = (BDEW_PROCUREMENT_CT[y] + GRID_FEE_CT[y] + TAXES_LEVIES_CT[y]) * VAT
+    print(f"CHECK {y}: rebuilt flat price {rebuilt:.2f} vs T1 {T1_CT[y]:.2f}")
+    assert abs(rebuilt - T1_CT[y]) < 0.05, f"{y}: components do not reproduce T1"
 
 # ============================================================
 # SAVE TARIFF PRICES
