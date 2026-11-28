@@ -8,7 +8,7 @@ Tariffs:
   T2      — Dynamic theoretical: hourly EPEX + year-specific grid + taxes, no provider fee
   T3_TIB  — Dynamic retail: T2 + Tibber Aufschlag (2.15 ct/kWh netto)
   T3_OCT  — Dynamic retail: T2 + Octopus Aufschlag (0 ct/kWh netto)
-  T3_AWA  — Dynamic retail: T2 + aWATTar Beschaffungskomponente (1.785 ct/kWh netto)
+  T3_AWA  — Dynamic retail: T2 + aWATTar Beschaffungskomponente (1.5 ct/kWh netto = 1.785 brutto)
   T4      — Dynamic retail + grid: T3_TIB + time-variable grid fees (Stromnetz Berlin §14a Module 3)
 
 Provider fee sources (primary, June 2026):
@@ -16,7 +16,7 @@ Provider fee sources (primary, June 2026):
            https://support.tibber.com/de/articles/12310314-grund-und-arbeitspreis-bei-tibber
   Octopus: 0 ct/kWh Aufschlag + €10.13/month Grundpreis
            dynamicOctopus tariff checkout, Berlin 10585, June 2026
-  aWATTar: 1.785 ct/kWh Beschaffungskomponente + €4.58/month Grundgebühr
+    aWATTar: 1.785 ct/kWh brutto (1.5 netto) Beschaffungskomponente + €4.58/month Grundgebühr (brutto)
            tado° Home Hourly Tarifblatt, Berlin 10585, 17.06.2026
 
 Note on T3 price signals for load shifting:
@@ -115,7 +115,7 @@ TAXES_LEVIES_CT = {
 }
 # Provider Aufschläge — netto (VAT applied in tariff construction below)
 # Grundgebühren — brutto annual totals; applied as flat monthly charges in 05_simulation.py
-AUFSCHLAG_TIB    = 2.15    # Tibber: ct/kWh netto; Tibber April 2026
+AUFSCHLAG_TIB    = 2.15    # Tibber: ct/kWh netto; Tibber support page, June 2026
 GRUNDGEBUEHR_TIB = 71.88   # Tibber: €/yr brutto (€5.99/month × 12)
 
 AUFSCHLAG_OCT    = 0.0     # Octopus: ct/kWh netto; dynamicOctopus, Berlin 10585, June 2026
@@ -162,7 +162,7 @@ master['t3_tib_ct_kwh'] = (master['epex_ct_kwh'] + master['grid_fee_ct'] + maste
 master['t3_oct_ct_kwh'] = (master['epex_ct_kwh'] + master['grid_fee_ct'] + master['taxes_levies_ct'] + AUFSCHLAG_OCT) * VAT
 
 # --- T3_AWA: Dynamic retail aWATTar ---
-# Aufschlag 1.785 ct/kWh netto; Grundgebühr added in 05_simulation.py
+# Aufschlag 1.5 ct/kWh netto (1.785 brutto); Grundgebühr added in 05_simulation.py
 master['t3_awa_ct_kwh'] = (master['epex_ct_kwh'] + master['grid_fee_ct'] + master['taxes_levies_ct'] + AUFSCHLAG_AWA) * VAT
 
 # --- T4: Dynamic retail + time-variable grid fee (Module 3) ---
