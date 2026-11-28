@@ -120,7 +120,7 @@ GRUNDGEBUEHR_TIB = 71.88   # Tibber: €/yr brutto (€5.99/month × 12)
 AUFSCHLAG_OCT    = 0.0     # Octopus: ct/kWh netto; dynamicOctopus, Berlin 10585, June 2026
 GRUNDGEBUEHR_OCT = 121.56  # Octopus: €/yr brutto (€10.13/month × 12)
 
-AUFSCHLAG_AWA    = 1.785   # aWATTar: ct/kWh netto; Tarifblatt 17.06.2026
+AUFSCHLAG_AWA    = 1.5     # aWATTar: ct/kWh netto (= 1.785 brutto); tado° Hourly
 GRUNDGEBUEHR_AWA = 54.96   # aWATTar: €/yr brutto (€4.58/month × 12)
 
 # Module 1 flat annual reduction — applied in 05_simulation.py for Archetypes B, C, D
