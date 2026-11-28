@@ -85,6 +85,7 @@ GRUNDGEBUEHR_TIB_MONTHLY = 71.88  / 12   # Tibber April 2026
 GRUNDGEBUEHR_OCT_MONTHLY = 121.56 / 12   # Octopus June 2026
 GRUNDGEBUEHR_AWA_MONTHLY = 54.96  / 12   # aWATTar June 2026
 MODULE1_MONTHLY = 146.58 / 12   # Stromnetz Berlin 2026, §14a Module 1, brutto (123.18 netto)
+EV_CHARGE_HOURS = 1   # EV daily charge spread over this many cheapest hours (1 = central case, 3 = test)
 
 
 def get_annual_adjustment(archetype, tariff):
@@ -324,8 +325,8 @@ def compute_automated_loads(base_df, dates, price_col):
             full_window = df[day_mask & df['hour'].isin(range(18, 24))]
 
         if not full_window.empty:
-            cheapest_idx = full_window[price_col].idxmin()
-            df.loc[cheapest_idx, 'load_ev_auto'] += EV_DAILY
+            cheapest_idx = full_window[price_col].nsmallest(EV_CHARGE_HOURS).index
+            df.loc[cheapest_idx, 'load_ev_auto'] += EV_DAILY / EV_CHARGE_HOURS
 
     df['load_C_auto'] = df['load_A_auto'] + df['load_ev_auto']
     df['load_D_auto'] = df['load_A_auto'] + df['load_hp_auto'] + df['load_ev_auto']
