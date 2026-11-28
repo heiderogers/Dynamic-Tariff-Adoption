@@ -289,6 +289,29 @@ for arch in ARCH_ORDER:
 risk_table = pd.DataFrame(rows)
 print(risk_table.to_string(index=False))
 
+# --- TABLE A6: Risk Metrics, T2, T3 and T4, passive and automated, 2025 ---
+# Each cell: worst month vs T1 flat tariff in EUR (negative = cheaper than flat even in the worst month) | loss months out of 12
+print("\n--- TABLE A6: Risk Metrics, 2025 (worst month vs flat tariff, EUR | loss months out of 12) ---")
+risk_2025 = risk_peryear[2025]
+rows = []
+for tariff, tlabel in [('T2', 'T2'), ('T3_TIB', 'T3'), ('T4', 'T4')]:
+    for scenario in SCENARIOS:
+        row = {'Tariff': f"{tlabel} {scenario}"}
+        for arch in ARCH_ORDER:
+            val = risk_2025[(risk_2025['tariff'] == tariff) &
+                            (risk_2025['scenario'] == scenario) &
+                            (risk_2025['archetype'] == arch)]
+            if len(val):
+                worst = val['worst_month_eur_2025'].values[0]
+                loss_m = int(round(val['loss_month_prob_2025'].values[0] * 12))
+                row[arch] = f"{worst:+.0f} | {loss_m}"
+            else:
+                row[arch] = 'n/a'
+        rows.append(row)
+risk_a6 = pd.DataFrame(rows)
+print(risk_a6.to_string(index=False))
+risk_a6.to_csv('data_simulation/table_a6_risk_2025.csv', index=False)
+
 # --- TABLE A2: S* Automated by Year, T2/T3/T4 ---
 print("\n--- TABLE A2: S* Automated by Year, T2/T3/T4 (€/yr) ---")
 auto_all = annual[annual['scenario'] == 'automated'].copy()
