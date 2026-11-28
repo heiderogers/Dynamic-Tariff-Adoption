@@ -97,7 +97,7 @@ ANNUAL_EV_KWH = ANNUAL_KWH_C - ANNUAL_KWH_A   # 2,500 kWh/yr EV component
 # Module 3 only available from April 2024 — T4 2023 is hypothetical.
 # ============================================================
 
-# Year-specific flat tariff and fixed cost components (ct/kWh brutto)
+# Year-specific flat tariff (brutto) and cost components (netto), ct/kWh
 # Source: BDEW Strompreise-Dossier, Stand 10/2026
 VAT = 1.19
 
