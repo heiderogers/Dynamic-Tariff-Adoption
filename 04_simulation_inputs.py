@@ -267,6 +267,29 @@ master = master.set_index('datetime')
 
 master['h25_dynamic'] = master['h25_base'] * master['dynamisierung']
 
+# ============================================================
+# T4 RESCALING (revision plan step 3)
+# Berlin's Module 3 rates average well below the national grid fee used in T2/T3.
+# Scale them with one factor per year so that a passive household with the standard
+# load profile (H25) pays the same annual grid fee under T4 as under T3.
+# Set T4_RESCALE = False to keep the unscaled Berlin schedule (sensitivity case).
+# ============================================================
+T4_RESCALE = True
+if T4_RESCALE:
+    t4_scale = {}
+    for y in [2023, 2024, 2025]:
+        m = master['year'] == y
+        t4_scale[y] = (GRID_FEE_CT[y] * master.loc[m, 'h25_dynamic'].sum()
+                       / (master.loc[m, 'h25_dynamic'] * master.loc[m, 'module3_grid_ct']).sum())
+        print(f"T4 rescaling factor {y}: {t4_scale[y]:.3f}")
+    master['module3_grid_ct'] = master['module3_grid_ct'] * master['year'].map(t4_scale)
+    master['t4_ct_kwh'] = (master['epex_ct_kwh'] + master['module3_grid_ct']
+                           + master['taxes_levies_ct'] + AUFSCHLAG_TIB) * VAT
+    tariff_prices['module3_grid_ct'] = master['module3_grid_ct']
+    tariff_prices['t4_ct_kwh'] = master['t4_ct_kwh']
+    tariff_prices.to_csv('data_simulation/tariff_prices.csv')
+    print("T4 rescaled and tariff_prices.csv re-saved")
+
 print("\n=== DYNAMISIERUNG CHECK ===")
 print(f"Mean multiplier: {master['dynamisierung'].mean():.4f} (should be ~1.0)")
 print(f"Jan 1 multiplier: {master.loc[master['day_of_year']==1, 'dynamisierung'].mean():.4f} (should be ~1.24)")
