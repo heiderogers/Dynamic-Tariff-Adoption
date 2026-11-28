@@ -85,6 +85,21 @@ print("Positive = switching saves money | Negative = switching costs more than f
 print(annual[['archetype', 'tariff', 'scenario', 'year', 's_star']].to_string())
 
 # ============================================================
+# S* AGAINST T1b (BNetzA modelled new-customer price)
+# ============================================================
+# T1b is a second flat comparator on the same load, so
+# S*(T1b) = S*(T1) - (T1 - T1b) x annual kWh. The Module 1 credit is identical and cancels.
+ANNUAL_KWH = {'A': 3500, 'B': 7500, 'C': 6000, 'D': 10000}
+flat = pd.read_csv('data_simulation/tariff_prices.csv').groupby('year')[['t1_ct_kwh', 't1b_ct_kwh']].first()
+annual['flat_gap_eur'] = [(flat.loc[y, 't1_ct_kwh'] - flat.loc[y, 't1b_ct_kwh']) / 100 * ANNUAL_KWH[a]
+                          for a, y in zip(annual['archetype'], annual['year'])]
+annual['s_star_t1b'] = annual['s_star'] - annual['flat_gap_eur']
+
+print("\n=== S* AGAINST T1b, 2025 (€/yr) ===")
+print(annual[(annual['year'] == 2025) & annual['tariff'].isin(['T2', 'T3_TIB', 'T4'])]
+      [['archetype', 'tariff', 'scenario', 's_star', 's_star_t1b']].to_string())
+
+# ============================================================
 # 3-YEAR AVERAGE S*
 # ============================================================
 # Reference number — not primary result given structural differences across years
@@ -160,7 +175,7 @@ breakeven = breakeven.merge(
 
 breakeven = breakeven[[
     'archetype', 'tariff', 'scenario', 'year',
-    'annual_bill_eur', 'baseline_bill_eur', 's_star', 's_star_avg',
+    'annual_bill_eur', 'baseline_bill_eur', 's_star', 's_star_t1b', 's_star_avg',
     'worst_month_eur_2023', 'worst_month_eur_2024', 'worst_month_eur_2025',
     'loss_month_prob_2023', 'loss_month_prob_2024', 'loss_month_prob_2025',
     'worst_month_eur_pooled', 'loss_month_prob_pooled'

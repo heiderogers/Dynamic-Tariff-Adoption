@@ -105,6 +105,7 @@ VAT = 1.19
 BDEW_PROCUREMENT_CT = {2023: 25.078, 2024: 16.982, 2025: 15.705}
 GRID_FEE_CT         = {2023:  9.346, 2024: 11.420, 2025: 10.935}
 T1_CT               = {2023: 47.010, 2024: 40.093, 2025: 39.279}   # gross, incl. VAT
+T1B_CT = {2023: 41.4, 2024: 35.1, 2025: 36.9}   # BNetzA modelled new-customer price (gross); Monitoring Report 2025, p. 29
 
 # State charges WITHOUT VAT: KWKG + Offshore + §19 StromNEV + Konzessionsabgabe + Stromsteuer
 TAXES_LEVIES_CT = {
@@ -144,6 +145,7 @@ master['epex_ct_kwh'] = master['price_eur_mwh'] / 10
 master['grid_fee_ct']     = master['year'].map(GRID_FEE_CT)
 master['taxes_levies_ct'] = master['year'].map(TAXES_LEVIES_CT)
 master['t1_ct_kwh']       = master['year'].map(T1_CT)
+master['t1b_ct_kwh']      = master['year'].map(T1B_CT)
 
 # --- T2: Dynamic theoretical ---
 # Hourly EPEX + year-specific grid + taxes netto, then VAT
@@ -215,7 +217,7 @@ for y in [2023, 2024, 2025]:
 # ============================================================
 # SAVE TARIFF PRICES
 # ============================================================
-tariff_prices = master[['epex_ct_kwh', 't1_ct_kwh', 't2_ct_kwh',
+tariff_prices = master[['epex_ct_kwh', 't1_ct_kwh', 't1b_ct_kwh', 't2_ct_kwh',
                          't3_tib_ct_kwh', 't3_oct_ct_kwh', 't3_awa_ct_kwh',
                          't4_ct_kwh', 'module3_grid_ct',
                          'grid_fee_ct', 'taxes_levies_ct',
