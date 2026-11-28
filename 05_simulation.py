@@ -271,7 +271,7 @@ def compute_automated_loads(base_df, dates, price_col):
             hours_since_last = h - last_adjustment_hour
             if hours_since_last < HP_MIN_ADJUSTMENT_INTERVAL:
                 continue
-            window_hours = [hh % 24 for hh in range(h - HP_WINDOW, h + HP_WINDOW + 1)]
+            window_hours = [hh for hh in range(h - HP_WINDOW, h + HP_WINDOW + 1) if 0 <= hh <= 23]
             window_mask = day_data['hour'].isin(window_hours)
             window_prices = prices[window_mask]
             if window_prices.empty:
