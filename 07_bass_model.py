@@ -25,7 +25,7 @@ Key sources:
   BNetzA press release 21.09.2026 and data https://www.bundesnetzagentur.de/1033662:
       3,172,579 smart meters of 54,135,202 metering points at 30.06.2026; +765,000 in H1 2026;
       mandatory cases 1,259,270 of 4,831,178 (30.06.2026), 1,095,715 of 4,709,487 (end-2025);
-      corrected end-2025 stock 2,406,454 (CHECK against BNetzA table before citing)
+      corrected end-2025 stock 2,406,454 (confirmed in the BNetzA FAQ, https://www.bundesnetzagentur.de/1033662, updated 21.09.2026)
   Section 45 MsbG: 90% of mandatory cases by end-2032
   Verma et al. (2025), Becker et al. (2009) via Massiani and Gohs (2015), Turk and Trkman (2012): p and q ranges
 
@@ -173,7 +173,7 @@ for i, y in enumerate(YEARS):
     print(f"{y:<8}{I_CENTRAL[i]/1e6:>10.2f}{I_FLOOR[i]/1e6:>10.2f}")
 
 # ============================================================
-# PRINT: ADOPTION TABLE (Table 9), central path, start 2%
+# PRINT: ADOPTION TABLE (Table 5), central path, start 2%
 # ============================================================
 def print_table(path, start, title):
     print(f"\n=== {title} ===")
@@ -189,7 +189,7 @@ def print_table(path, start, title):
             print(f"{q_label:<10}{p_label:<12}{cells}")
         print()
 
-print_table('central', 'central', "ADOPTION, millions (share of smart meter pool): central path, start 0.84M (Table 9)")
+print_table('central', 'central', "ADOPTION, millions (share of smart meter pool): central path, start 0.84M (Table 5)")
 
 # ============================================================
 # PRINT: SENSITIVITY (central q, central p)
@@ -226,7 +226,7 @@ colors = {'low': '#888780', 'central': '#1D9E75', 'high': '#D85A30', 'calibrated
 labels = {'low': 'Low p (0.003)', 'central': 'Central p (0.010)', 'high': 'High p (0.025)',
           'calibrated': 'Calibrated p'}
 
-fig, axes = plt.subplots(1, 3, figsize=(18, 6), sharey=True)
+fig, axes = plt.subplots(1, 3, figsize=(18, 5.45), sharey=True)
 for k, (q_label, q) in enumerate(Q_SCENARIOS.items()):
     ax = axes[k]
     ax.plot(YEARS, I_CENTRAL / 1e6, color='#378ADD', linestyle='--', linewidth=1.5,
@@ -243,9 +243,6 @@ for k, (q_label, q) in enumerate(Q_SCENARIOS.items()):
     if k == 0:
         ax.set_ylabel('Households on a dynamic tariff (millions)', fontsize=10)
         ax.legend(fontsize=8, loc='upper left')
-fig.suptitle('Dynamic tariff adoption, 2025 to 2035: year by year Bass model, start 0.84M (2%)\n'
-             'Pool = smart meter households (blue), market M(t) = all households (42M, off scale)',
-             fontsize=12, fontweight='bold')
 plt.tight_layout()
 plt.savefig('data_simulation/plot_adoption_3panels.png', dpi=150, bbox_inches='tight')
 plt.show()
@@ -254,7 +251,7 @@ print("\nSaved: data_simulation/plot_adoption_3panels.png")
 # ============================================================
 # FIGURE 8: infrastructure wedge, 3 panels, literature p only
 # ============================================================
-fig, axes = plt.subplots(1, 3, figsize=(18, 6), sharey=True)
+fig, axes = plt.subplots(1, 3, figsize=(18, 5.45), sharey=True)
 for k, (q_label, q) in enumerate(Q_SCENARIOS.items()):
     ax = axes[k]
     for p_label in ['low', 'central', 'high']:
@@ -273,9 +270,7 @@ for k, (q_label, q) in enumerate(Q_SCENARIOS.items()):
     if k == 0:
         ax.set_ylabel('Households on a dynamic tariff (millions)', fontsize=10)
         ax.legend(fontsize=8, loc='upper left')
-fig.suptitle('Infrastructure wedge: limited by smart meters (solid) vs no smart meter limit (dashed)\n'
-             'Shaded area = adoption foregone because of the smart meter rollout (central path)',
-             fontsize=12, fontweight='bold')
+
 plt.tight_layout()
 plt.savefig('data_simulation/plot_wedge_3panels.png', dpi=150, bbox_inches='tight')
 plt.show()
